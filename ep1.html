@@ -1,138 +1,606 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Campus Ready Cards</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--sap:#002D72;--blue:#1E88E5;--gold:#F9A825;--ivory:#FFF8E1;--ink:#0b1f44;--r1:#E57373;--r2:#FFD54F;--r3:#66BB6A;
---fh:'Fredoka','Trebuchet MS',sans-serif;--fb:'Nunito',system-ui,'Segoe UI',sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{font-family:var(--fb);background:var(--sap);color:var(--ink);font-size:17px;line-height:1.5;min-height:100vh;
-background-image:radial-gradient(circle at 85% -5%,rgba(249,168,37,.35),transparent 40%),radial-gradient(circle at -10% 105%,rgba(30,136,229,.5),transparent 45%)}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-#app{max-width:560px;margin:0 auto;padding:14px 16px 40px}
-h1,h2,h3{font-family:var(--fh);margin:0 0 .3em;line-height:1.15}
-.top{display:flex;align-items:center;justify-content:space-between;color:var(--ivory);font-family:var(--fh);font-size:.95rem;margin-bottom:10px}
-.dots{display:flex;gap:6px}.dots i{width:26px;height:8px;border-radius:9px;background:rgba(255,248,225,.25)}
-.dots i.on{background:var(--gold)}.dots i.ok{background:var(--r3)}.dots i.no{background:var(--r1)}
-.panel{background:var(--ivory);border-radius:22px;padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
-.mas{display:flex;gap:10px;align-items:flex-end;margin:6px 0 12px}
-.mas img{height:130px;width:auto;flex:none;animation:fl 3s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-5px)}}
-.bub{position:relative;background:#fff;border:3px solid var(--blue);border-radius:18px;padding:10px 14px;font-weight:700;flex:1;font-size:.98rem}
-.bub:before{content:"";position:absolute;left:-12px;bottom:22px;border:9px solid transparent;border-right-color:var(--blue);border-left:0}
-.bub b{display:block;font-family:var(--fh);color:var(--blue);font-size:.8rem;letter-spacing:.5px}
-.btn{font-family:var(--fh);font-size:1.1rem;font-weight:700;border:0;border-radius:16px;padding:13px 20px;cursor:pointer;background:var(--gold);color:var(--sap);box-shadow:0 5px 0 #b97800;width:100%;margin-top:12px}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b97800}.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.s{background:#fff;box-shadow:0 5px 0 #c9c2a8;color:var(--sap)}
-.chars{display:flex;gap:8px;margin:10px 0}
-.chars button{flex:1;background:#fff;border:3px solid transparent;border-radius:16px;padding:6px 2px;cursor:pointer;font-family:var(--fh);color:var(--sap)}
-.chars button[aria-pressed=true]{border-color:var(--blue);background:#e3f2fd}.chars img{height:92px;display:block;margin:0 auto}
-.sit{background:var(--blue);color:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 5px 0 #0f5fb0}
-.sit small{opacity:.85;font-family:var(--fh);letter-spacing:1px;font-size:.75rem}
-.sit p{font-family:var(--fh);font-size:1.3rem;margin:.3em 0 .5em;line-height:1.3}
-.sit em{font-style:normal;background:rgba(255,255,255,.2);padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:800}
-.hand{display:grid;gap:10px;margin-top:14px}
-.card{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid var(--gold);border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;font-weight:700;color:var(--ink);position:relative}
-.card[aria-pressed=true]{background:#fff3cd;transform:scale(1.02);border-color:var(--sap);box-shadow:0 0 0 3px var(--gold)}
-.card .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sap);color:#fff;display:grid;place-items:center;font-family:var(--fh)}
-.card .tag{display:block;font-size:.75rem;font-family:var(--fh)}
-.rev.s1{background:#FDE0DF;border-color:var(--r1)}.rev.s2{background:#FFF4C2;border-color:var(--r2)}.rev.s3{background:#DDF3DE;border-color:var(--r3)}
-.rev .n{color:#fff}.rev.s1 .n{background:#d14a4a}.rev.s2 .n{background:#d49c00}.rev.s3 .n{background:#2e8b3a}
-.card.best:after{content:"Paling aman di tanganmu";position:absolute;right:10px;top:-11px;background:var(--sap);color:var(--gold);font-family:var(--fh);font-size:.7rem;padding:2px 10px;border-radius:99px}
-.card.mine{box-shadow:0 0 0 3px var(--sap)}.card[disabled]{cursor:default}
-.fb{margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:700;background:#fff;border-left:6px solid var(--blue);font-size:.95rem}
-.big{font-family:var(--fh);font-size:2.2rem;color:var(--sap)}
-.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}.tbl td,.tbl th{border:2px solid #e3dcc0;padding:5px 6px;text-align:center}
-.tbl .me{background:var(--gold);font-weight:800}
-ol.rl{padding:0;list-style:none;margin:8px 0}.rl li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dashed #e3dcc0;font-weight:700;font-size:.95rem}
-.rl .p{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:.8rem}
-textarea,input[type=text]{width:100%;font:inherit;border:3px solid #cfc8ac;border-radius:12px;padding:8px 10px;background:#fff;margin:4px 0}
-textarea:focus,input:focus{outline:none;border-color:var(--blue)}
-.tabs{display:flex;gap:6px}.tabs button{flex:1;font-family:var(--fh);border:0;border-radius:12px;padding:8px 2px;background:#e8e1c4;cursor:pointer;color:var(--sap);font-size:.9rem}
-.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
-.pre{background:#fff;border:3px dashed var(--blue);border-radius:14px;padding:12px;font-weight:700;margin:8px 0}.pre u{color:var(--blue);text-decoration:none;background:#e3f2fd;border-radius:6px;padding:0 4px}
-.lewat{background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer;text-decoration:underline;font:inherit;font-weight:800;padding:0}
-.muted{font-size:.82rem;opacity:.75;font-weight:700}
-.foot{color:rgba(255,248,225,.7);font-size:.75rem;text-align:center;margin-top:16px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.nav{max-width:560px;margin:0 auto;padding:12px 16px 0}
-.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--gold);color:var(--sap);font-family:var(--fh);font-size:.95rem;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #b97800}
-.back:active{transform:translateY(2px);box-shadow:0 2px 0 #b97800}
-.back:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.mas img{animation:none}}
-</style></head><body><div class="nav"><a class="back" href="/">← Beranda</a></div><main id="app"></main>
-<script>
-const M={};
-['o','k','b'].forEach(c=>['depan','sapa','tunggu','pikir','senang']
-  .forEach(p=>M[c+'_'+p]='/assets/mascot/'+c+'_'+p+'.webp'));
-const NAMES={o:'Raka',k:'Sasa',b:'Dina'};
-const SIT=[
-["Dosen menjelaskan cepat. Kamu belum paham, teman terlihat mengangguk. Apa yang kamu lakukan?","di kelas"],
-["Pengumuman tagihan UKT masuk di grup angkatan. Kamu belum paham, tapi teman-teman diam saja. Tenggatnya dua hari lagi.","di grup angkatan"],
-["Kamu belum paham cara mengumpulkan tugas lewat e-learning kampus.","di e-learning"],
-["Teman sekelompok membagi tugas, tetapi bagianmu kurang jelas.","di kelompok"],
-["Kamu belum tahu siapa dosen pembimbing akademikmu dan harus menemui siapa.","di kampus"],
-["Kamu ketinggalan info jadwal kuliah pengganti dan takut dikira tidak peduli.","di grup kelas"],
-["Kamu belum paham materi praktikum, tetapi asisten sudah lanjut ke bagian berikutnya.","di laboratorium"],
-["Dosen menyebut tugas minggu depan, tetapi kamu tidak menangkap formatnya.","di kelas"],
-["Kamu bingung cara mengisi KRS dan batas waktunya tinggal tiga hari.","di sistem akademik"],
-["Kamu belum tahu cara meminjam buku di perpustakaan.","di perpustakaan"],
-["Kamu tidak yakin ruang dan jadwal ujianmu.","di kampus"],
-["Kamu belum paham cara membayar UKT lewat SATUPay, tenggat tinggal dua hari.","di SATUPay"],
-["Temanmu mengajak ikut organisasi, tetapi kamu belum paham apa saja kegiatannya.","di organisasi"],
-["Kamu bingung memilih mata kuliah pilihan dan takut salah ambil.","di kampus"],
-["Ketua kelompok meminta semua mengirim bagian tugas, tetapi kamu belum tahu format yang diminta.","di kelompok"],
-["Kamu tidak paham cara membuat daftar pustaka untuk makalah pertamamu.","di tugas kuliah"],
-["Dosen berkali-kali memakai istilah asing yang belum kamu mengerti.","di kelas"],
-["Kamu belum paham syarat beasiswa, sementara batas pendaftarannya sudah dekat.","di grup informasi"],
-["Kamu terlambat mengumpulkan tugas karena tidak paham petunjuknya.","di e-learning"],
-["Kamu belum tahu ke mana harus mengurus surat keterangan mahasiswa aktif.","di kampus"],
-["Presentasimu minggu depan, tetapi kamu belum paham apa yang diminta dosen.","di kelas"],
-["Jadwal kuliahmu bentrok dengan kegiatan wajib dan kamu bingung harus bagaimana.","di grup kelas"],
-["Kamu tidak paham arti nilai yang muncul di sistem akademik.","di sistem akademik"],
-["Kamu belum tahu cara masuk wifi dan akun e-learning kampus.","di kampus"],
-["Teman kosmu membahas info wajib kampus yang belum pernah kamu dengar.","di tempat kos"],
-["Panitia kegiatan mahasiswa baru memberi instruksi cepat, kamu belum paham tugasmu.","di kegiatan kampus"],
-["Kamu takut terlihat tidak mampu karena belum paham cara kerja tugas besar kelompok.","di kelompok"],
-["Kamu beberapa kali tidak masuk dan belum tahu cara mengejar materi.","di kelas"],
-["Kamu belum paham aturan kehadiran minimal untuk ikut ujian.","di kelas"],
-["Banyak hal baru datang sekaligus dan kamu tidak tahu harus mulai dari mana.","di kampus"]];
-const SOL=[
-["Diam saja dan berharap paham sendiri",1],["Menunda sampai mendekati tenggat",1],["Pura-pura sudah paham",1],["Mengabaikan, nanti juga ada yang bahas",1],
-["Berpura-pura tidak melihat infonya",1],["Berharap masalahnya hilang sendiri",1],["Menghindar dari dosen dan teman",1],["Menyimpan bingung sampai hari terakhir",1],["Menyerah dan tidak mengerjakan",1],["Menunggu sampai semuanya kacau baru bertindak",1],
-["Cari jawabannya lewat internet",2],["Menebak sendiri maksudnya",2],["Menunggu teman lain bertanya duluan",2],["Mencoba sendiri dulu tanpa bertanya",2],
-["Membaca ulang catatan sendirian",2],["Melihat unggahan lama di grup",2],["Meniru cara teman tanpa bertanya",2],["Menonton video acak di media sosial",2],["Menunggu ada yang menjelaskan di grup",2],["Menebak dari pengalaman sebelumnya",2],
-["Tanya dosen setelah kelas atau lewat chat dengan sopan",3],["Tanya kakak tingkat yang sudah pernah",3],["Tanya sopan di grup memakai Kartu Pertanyaan Pembuka",3],["Tanya admin prodi atau bagian terkait",3],
-["Tanya teman sekelas yang sudah paham",3],["Minta teman menjelaskan ulang dengan sopan",3],["Tanya dosen pembimbing akademik",3],["Tanya sambil menyebut bagian yang bingung",3],["Minta ketua kelas menjelaskan",3],["Bertanya sekarang, tidak menunggu menumpuk",3]];
-const LAB={1:'kurang aman',2:'cukup aman',3:'paling aman'};
-const HASIL=[
-["Siap Tanya Dulu","Keren! Kamu selalu memilih langkah teraman.","Ajak satu teman bertanya bersama."],
-["Hampir Siap","Tinggal sedikit lagi, arahmu sudah benar.","Lihat ronde yang Belum, cari kartu yang skornya lebih tinggi."],
-["Mulai Sadar","Kamu sudah tahu bahwa memendam itu berisiko. Itu langkah awal yang penting.","Coba pilih langkah yang berujung bertanya."],
-["Masih Ragu Bertanya","Wajar. Bingung itu biasa, yang berisiko adalah memendamnya.","Mulai dari yang paling ringan: tanya teman."]];
-const TABEL=[["0 belum","1-2 belum","3 belum","4-5 belum"]];
-const OBR=["Dari situasi tadi, mana yang pernah terjadi padamu?","Kalau bingung dipendam terus, apa yang bisa terjadi?","Kamu paling nyaman bertanya ke siapa: dosen, kakak tingkat, atau teman?"];
-const PEM=[
-{t:"Ke dosen",p:["Izin bertanya, Bu/Pak. Saya belum paham ","","bagian yang bingung",". Boleh dijelaskan lagi? Terima kasih."],f:["bagian yang bingung"],ex:"contoh soal nomor 2"},
-{t:"Ke kakak tingkat",p:["Izin bertanya, Kak. Aku belum paham ","","hal yang bingung",". Caranya bagaimana ya? Terima kasih."],f:["hal yang bingung"],ex:"cara membayar UKT di SATUPay"},
-{t:"Ke teman",p:["Eh, ","","nama temanmu",", ","","bagian yang bingung"," kamu sudah paham belum? Aku masih bingung."],f:["nama temanmu","bagian yang bingung"],ex:"tugas kelompok tadi"}];
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const G={ch:'o',round:0,sits:[],sols:[],res:[],sel:null,done:false,pem:0,vals:{}};
-const app=$('#app');
-const img=(pose,alt)=>`<img src="${M[G.ch+'_'+pose]}" alt="${alt||'Maskot '+NAMES[G.ch]+''}">`;
-const mas=(pose,txt)=>`<div class="mas">${img(pose)}<div class="bub" aria-live="polite"><b>${NAMES[G.ch].toUpperCase()}</b>${txt}</div></div>`;
-const foot='<div class="foot">Campus Ready Cards · Ep 1 · Kelompok 7 (BKI), UIN SATU Tulungagung<br>Bukan tes. Hasil adalah umpan balik belajar, bukan nilai.</div>';
-function topbar(){const d=[0,1,2,3,4].map(i=>`<i class="${G.res[i]===true?'ok':G.res[i]===false?'no':i===G.round?'on':''}"></i>`).join('');
-return `<div class="top"><span>Ronde ${Math.min(G.round+1,5)}/5</span><span class="dots" aria-hidden="true">${d}</span><span>Poin ${G.res.filter(x=>x).length}</span></div>`}
-function home(){
-app.innerHTML=`<div class="panel"><div class="muted">SENIN · PREVENTIF</div><h1 style="font-size:2.1rem;color:var(--sap)">Campus Ready Cards</h1>
-${mas('sapa','Hai! Aku '+NAMES[G.ch]+'. Bingung itu wajar di hari pertama kuliah. Yuk latihan memilih langkah yang paling aman!')}
-<b>Pilih temanmu:</b><div class="chars" role="group" aria-label="Pilih karakter">${['o','k','b'].map(c=>`<button data-c="${c}" aria-pressed="${G.ch===c}"><img src="${M[c+'_depan']}" alt="${NAMES[c]}">${NAMES[c]}</button>`).join('')}</div>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Campus Ready Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --sap: #002D72;
+      --blue: #1E88E5;
+      --gold: #F9A825;
+      --ivory: #FFF8E1;
+      --ink: #0b1f44;
+      --r1: #E57373;
+      --r2: #FFD54F;
+      --r3: #66BB6A;
+      --fh: 'Fredoka', 'Trebuchet MS', sans-serif;
+      --fb: 'Nunito', system-ui, 'Segoe UI', sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      font-family: var(--fb);
+      background: var(--sap);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.5;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 85% -5%, rgba(249, 168, 37, .35), transparent 40%), radial-gradient(circle at -10% 105%, rgba(30, 136, 229, .5), transparent 45%)
+    }
+
+    :root {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    #app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 16px 40px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--fh);
+      margin: 0 0 .3em;
+      line-height: 1.15
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ivory);
+      font-family: var(--fh);
+      font-size: .95rem;
+      margin-bottom: 10px
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px
+    }
+
+    .dots i {
+      width: 26px;
+      height: 8px;
+      border-radius: 9px;
+      background: rgba(255, 248, 225, .25)
+    }
+
+    .dots i.on {
+      background: var(--gold)
+    }
+
+    .dots i.ok {
+      background: var(--r3)
+    }
+
+    .dots i.no {
+      background: var(--r1)
+    }
+
+    .panel {
+      background: var(--ivory);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, .25)
+    }
+
+    .mas {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      margin: 6px 0 12px
+    }
+
+    .mas img {
+      height: 130px;
+      width: auto;
+      flex: none;
+      animation: fl 3s ease-in-out infinite
+    }
+
+    @keyframes fl {
+      50% {
+        transform: translateY(-5px)
+      }
+    }
+
+    .bub {
+      position: relative;
+      background: #fff;
+      border: 3px solid var(--blue);
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-weight: 700;
+      flex: 1;
+      font-size: .98rem
+    }
+
+    .bub:before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      bottom: 22px;
+      border: 9px solid transparent;
+      border-right-color: var(--blue);
+      border-left: 0
+    }
+
+    .bub b {
+      display: block;
+      font-family: var(--fh);
+      color: var(--blue);
+      font-size: .8rem;
+      letter-spacing: .5px
+    }
+
+    .btn {
+      font-family: var(--fh);
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 20px;
+      cursor: pointer;
+      background: var(--gold);
+      color: var(--sap);
+      box-shadow: 0 5px 0 #b97800;
+      width: 100%;
+      margin-top: 12px
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b97800
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .btn.s {
+      background: #fff;
+      box-shadow: 0 5px 0 #c9c2a8;
+      color: var(--sap)
+    }
+
+    .chars {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .chars button {
+      flex: 1;
+      background: #fff;
+      border: 3px solid transparent;
+      border-radius: 16px;
+      padding: 6px 2px;
+      cursor: pointer;
+      font-family: var(--fh);
+      color: var(--sap)
+    }
+
+    .chars button[aria-pressed=true] {
+      border-color: var(--blue);
+      background: #e3f2fd
+    }
+
+    .chars img {
+      height: 92px;
+      display: block;
+      margin: 0 auto
+    }
+
+    .sit {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 5px 0 #0f5fb0
+    }
+
+    .sit small {
+      opacity: .85;
+      font-family: var(--fh);
+      letter-spacing: 1px;
+      font-size: .75rem
+    }
+
+    .sit p {
+      font-family: var(--fh);
+      font-size: 1.3rem;
+      margin: .3em 0 .5em;
+      line-height: 1.3
+    }
+
+    .sit em {
+      font-style: normal;
+      background: rgba(255, 255, 255, .2);
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: .82rem;
+      font-weight: 800
+    }
+
+    .hand {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background: #fff;
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      color: var(--ink);
+      position: relative
+    }
+
+    .card[aria-pressed=true] {
+      background: #fff3cd;
+      transform: scale(1.02);
+      border-color: var(--sap);
+      box-shadow: 0 0 0 3px var(--gold)
+    }
+
+    .card .n {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sap);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--fh)
+    }
+
+    .card .tag {
+      display: block;
+      font-size: .75rem;
+      font-family: var(--fh)
+    }
+
+    .rev.s1 {
+      background: #FDE0DF;
+      border-color: var(--r1)
+    }
+
+    .rev.s2 {
+      background: #FFF4C2;
+      border-color: var(--r2)
+    }
+
+    .rev.s3 {
+      background: #DDF3DE;
+      border-color: var(--r3)
+    }
+
+    .rev .n {
+      color: #fff
+    }
+
+    .rev.s1 .n {
+      background: #d14a4a
+    }
+
+    .rev.s2 .n {
+      background: #d49c00
+    }
+
+    .rev.s3 .n {
+      background: #2e8b3a
+    }
+
+    .card.best:after {
+      content: "Paling aman di tanganmu";
+      position: absolute;
+      right: 10px;
+      top: -11px;
+      background: var(--sap);
+      color: var(--gold);
+      font-family: var(--fh);
+      font-size: .7rem;
+      padding: 2px 10px;
+      border-radius: 99px
+    }
+
+    .card.mine {
+      box-shadow: 0 0 0 3px var(--sap)
+    }
+
+    .card[disabled] {
+      cursor: default
+    }
+
+    .fb {
+      margin-top: 12px;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 700;
+      background: #fff;
+      border-left: 6px solid var(--blue);
+      font-size: .95rem
+    }
+
+    .big {
+      font-family: var(--fh);
+      font-size: 2.2rem;
+      color: var(--sap)
+    }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      margin: 8px 0
+    }
+
+    .tbl td,
+    .tbl th {
+      border: 2px solid #e3dcc0;
+      padding: 5px 6px;
+      text-align: center
+    }
+
+    .tbl .me {
+      background: var(--gold);
+      font-weight: 800
+    }
+
+    ol.rl {
+      padding: 0;
+      list-style: none;
+      margin: 8px 0
+    }
+
+    .rl li {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 2px dashed #e3dcc0;
+      font-weight: 700;
+      font-size: .95rem
+    }
+
+    .rl .p {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: .8rem
+    }
+
+    textarea,
+    input[type=text] {
+      width: 100%;
+      font: inherit;
+      border: 3px solid #cfc8ac;
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: #fff;
+      margin: 4px 0
+    }
+
+    textarea:focus,
+    input:focus {
+      outline: none;
+      border-color: var(--blue)
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px
+    }
+
+    .tabs button {
+      flex: 1;
+      font-family: var(--fh);
+      border: 0;
+      border-radius: 12px;
+      padding: 8px 2px;
+      background: #e8e1c4;
+      cursor: pointer;
+      color: var(--sap);
+      font-size: .9rem
+    }
+
+    .tabs button[aria-pressed=true] {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .pre {
+      background: #fff;
+      border: 3px dashed var(--blue);
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 700;
+      margin: 8px 0
+    }
+
+    .pre u {
+      color: var(--blue);
+      text-decoration: none;
+      background: #e3f2fd;
+      border-radius: 6px;
+      padding: 0 4px
+    }
+
+    .lewat {
+      background: none;
+      border: 0;
+      color: var(--blue);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+      font: inherit;
+      font-weight: 800;
+      padding: 0
+    }
+
+    .muted {
+      font-size: .82rem;
+      opacity: .75;
+      font-weight: 700
+    }
+
+    .foot {
+      color: rgba(255, 248, 225, .7);
+      font-size: .75rem;
+      text-align: center;
+      margin-top: 16px
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px
+    }
+
+    .nav {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px 16px 0
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--sap);
+      font-family: var(--fh);
+      font-size: .95rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 0 #b97800
+    }
+
+    .back:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #b97800
+    }
+
+    .back:focus-visible {
+      outline: 3px solid var(--ivory);
+      outline-offset: 3px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .mas img {
+        animation: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav"><a class="back" href="/">← Beranda</a></div>
+  <main id="app"></main>
+  <script>
+    const M = {};
+    ['o', 'k', 'b'].forEach(c => ['depan', 'sapa', 'tunggu', 'pikir', 'senang']
+      .forEach(p => M[c + '_' + p] = '/assets/mascot/' + c + '_' + p + '.webp'));
+    const NAMES = { o: 'Raka', k: 'Sasa', b: 'Dina' };
+    const SIT = [
+      ["Dosen menjelaskan cepat. Kamu belum paham, teman terlihat mengangguk. Apa yang kamu lakukan?", "di kelas"],
+      ["Pengumuman tagihan UKT masuk di grup angkatan. Kamu belum paham, tapi teman-teman diam saja. Tenggatnya dua hari lagi.", "di grup angkatan"],
+      ["Kamu belum paham cara mengumpulkan tugas lewat e-learning kampus.", "di e-learning"],
+      ["Teman sekelompok membagi tugas, tetapi bagianmu kurang jelas.", "di kelompok"],
+      ["Kamu belum tahu siapa dosen pembimbing akademikmu dan harus menemui siapa.", "di kampus"],
+      ["Kamu ketinggalan info jadwal kuliah pengganti dan takut dikira tidak peduli.", "di grup kelas"],
+      ["Kamu belum paham materi praktikum, tetapi asisten sudah lanjut ke bagian berikutnya.", "di laboratorium"],
+      ["Dosen menyebut tugas minggu depan, tetapi kamu tidak menangkap formatnya.", "di kelas"],
+      ["Kamu bingung cara mengisi KRS dan batas waktunya tinggal tiga hari.", "di sistem akademik"],
+      ["Kamu belum tahu cara meminjam buku di perpustakaan.", "di perpustakaan"],
+      ["Kamu tidak yakin ruang dan jadwal ujianmu.", "di kampus"],
+      ["Kamu belum paham cara membayar UKT lewat SATUPay, tenggat tinggal dua hari.", "di SATUPay"],
+      ["Temanmu mengajak ikut organisasi, tetapi kamu belum paham apa saja kegiatannya.", "di organisasi"],
+      ["Kamu bingung memilih mata kuliah pilihan dan takut salah ambil.", "di kampus"],
+      ["Ketua kelompok meminta semua mengirim bagian tugas, tetapi kamu belum tahu format yang diminta.", "di kelompok"],
+      ["Kamu tidak paham cara membuat daftar pustaka untuk makalah pertamamu.", "di tugas kuliah"],
+      ["Dosen berkali-kali memakai istilah asing yang belum kamu mengerti.", "di kelas"],
+      ["Kamu belum paham syarat beasiswa, sementara batas pendaftarannya sudah dekat.", "di grup informasi"],
+      ["Kamu terlambat mengumpulkan tugas karena tidak paham petunjuknya.", "di e-learning"],
+      ["Kamu belum tahu ke mana harus mengurus surat keterangan mahasiswa aktif.", "di kampus"],
+      ["Presentasimu minggu depan, tetapi kamu belum paham apa yang diminta dosen.", "di kelas"],
+      ["Jadwal kuliahmu bentrok dengan kegiatan wajib dan kamu bingung harus bagaimana.", "di grup kelas"],
+      ["Kamu tidak paham arti nilai yang muncul di sistem akademik.", "di sistem akademik"],
+      ["Kamu belum tahu cara masuk wifi dan akun e-learning kampus.", "di kampus"],
+      ["Teman kosmu membahas info wajib kampus yang belum pernah kamu dengar.", "di tempat kos"],
+      ["Panitia kegiatan mahasiswa baru memberi instruksi cepat, kamu belum paham tugasmu.", "di kegiatan kampus"],
+      ["Kamu takut terlihat tidak mampu karena belum paham cara kerja tugas besar kelompok.", "di kelompok"],
+      ["Kamu beberapa kali tidak masuk dan belum tahu cara mengejar materi.", "di kelas"],
+      ["Kamu belum paham aturan kehadiran minimal untuk ikut ujian.", "di kelas"],
+      ["Banyak hal baru datang sekaligus dan kamu tidak tahu harus mulai dari mana.", "di kampus"]];
+    const SOL = [
+      ["Diam saja dan berharap paham sendiri", 1], ["Menunda sampai mendekati tenggat", 1], ["Pura-pura sudah paham", 1], ["Mengabaikan, nanti juga ada yang bahas", 1],
+      ["Berpura-pura tidak melihat infonya", 1], ["Berharap masalahnya hilang sendiri", 1], ["Menghindar dari dosen dan teman", 1], ["Menyimpan bingung sampai hari terakhir", 1], ["Menyerah dan tidak mengerjakan", 1], ["Menunggu sampai semuanya kacau baru bertindak", 1],
+      ["Cari jawabannya lewat internet", 2], ["Menebak sendiri maksudnya", 2], ["Menunggu teman lain bertanya duluan", 2], ["Mencoba sendiri dulu tanpa bertanya", 2],
+      ["Membaca ulang catatan sendirian", 2], ["Melihat unggahan lama di grup", 2], ["Meniru cara teman tanpa bertanya", 2], ["Menonton video acak di media sosial", 2], ["Menunggu ada yang menjelaskan di grup", 2], ["Menebak dari pengalaman sebelumnya", 2],
+      ["Tanya dosen setelah kelas atau lewat chat dengan sopan", 3], ["Tanya kakak tingkat yang sudah pernah", 3], ["Tanya sopan di grup memakai Kartu Pertanyaan Pembuka", 3], ["Tanya admin prodi atau bagian terkait", 3],
+      ["Tanya teman sekelas yang sudah paham", 3], ["Minta teman menjelaskan ulang dengan sopan", 3], ["Tanya dosen pembimbing akademik", 3], ["Tanya sambil menyebut bagian yang bingung", 3], ["Minta ketua kelas menjelaskan", 3], ["Bertanya sekarang, tidak menunggu menumpuk", 3]];
+    const LAB = { 1: 'kurang aman', 2: 'cukup aman', 3: 'paling aman' };
+    const HASIL = [
+      ["Siap Tanya Dulu", "Keren! Kamu selalu memilih langkah teraman.", "Ajak satu teman bertanya bersama."],
+      ["Hampir Siap", "Tinggal sedikit lagi, arahmu sudah benar.", "Lihat ronde yang Belum, cari kartu yang skornya lebih tinggi."],
+      ["Mulai Sadar", "Kamu sudah tahu bahwa memendam itu berisiko. Itu langkah awal yang penting.", "Coba pilih langkah yang berujung bertanya."],
+      ["Masih Ragu Bertanya", "Wajar. Bingung itu biasa, yang berisiko adalah memendamnya.", "Mulai dari yang paling ringan: tanya teman."]];
+    const TABEL = [["0 belum", "1-2 belum", "3 belum", "4-5 belum"]];
+    const OBR = ["Dari situasi tadi, mana yang pernah terjadi padamu?", "Kalau bingung dipendam terus, apa yang bisa terjadi?", "Kamu paling nyaman bertanya ke siapa: dosen, kakak tingkat, atau teman?"];
+    const PEM = [
+      { t: "Ke dosen", p: ["Izin bertanya, Bu/Pak. Saya belum paham ", "", "bagian yang bingung", ". Boleh dijelaskan lagi? Terima kasih."], f: ["bagian yang bingung"], ex: "contoh soal nomor 2" },
+      { t: "Ke kakak tingkat", p: ["Izin bertanya, Kak. Aku belum paham ", "", "hal yang bingung", ". Caranya bagaimana ya? Terima kasih."], f: ["hal yang bingung"], ex: "cara membayar UKT di SATUPay" },
+      { t: "Ke teman", p: ["Eh, ", "", "nama temanmu", ", ", "", "bagian yang bingung", " kamu sudah paham belum? Aku masih bingung."], f: ["nama temanmu", "bagian yang bingung"], ex: "tugas kelompok tadi" }];
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
+    const G = { ch: 'o', round: 0, sits: [], sols: [], res: [], sel: null, done: false, pem: 0, vals: {} };
+    const app = $('#app');
+    const img = (pose, alt) => `<img src="${M[G.ch + '_' + pose]}" alt="${alt || 'Maskot ' + NAMES[G.ch] + ''}">`;
+    const mas = (pose, txt) => `<div class="mas">${img(pose)}<div class="bub" aria-live="polite"><b>${NAMES[G.ch].toUpperCase()}</b>${txt}</div></div>`;
+    const foot = '<div class="foot">Campus Ready Cards · Ep 1 · Kelompok 7 (BKI), UIN SATU Tulungagung<br>Bukan tes. Hasil adalah umpan balik belajar, bukan nilai.</div>';
+    function topbar() {
+      const d = [0, 1, 2, 3, 4].map(i => `<i class="${G.res[i] === true ? 'ok' : G.res[i] === false ? 'no' : i === G.round ? 'on' : ''}"></i>`).join('');
+      return `<div class="top"><span>Ronde ${Math.min(G.round + 1, 5)}/5</span><span class="dots" aria-hidden="true">${d}</span><span>Poin ${G.res.filter(x => x).length}</span></div>`
+    }
+    function home() {
+      app.innerHTML = `<div class="panel"><div class="muted">SENIN · PREVENTIF</div><h1 style="font-size:2.1rem;color:var(--sap)">Campus Ready Cards</h1>
+${mas('sapa', 'Hai! Aku ' + NAMES[G.ch] + '. Bingung itu wajar di hari pertama kuliah. Yuk latihan memilih langkah yang paling aman!')}
+<b>Pilih temanmu:</b><div class="chars" role="group" aria-label="Pilih karakter">${['o', 'k', 'b'].map(c => `<button data-c="${c}" aria-pressed="${G.ch === c}"><img src="${M[c + '_depan']}" alt="${NAMES[c]}">${NAMES[c]}</button>`).join('')}</div>
 <b>Cara main (sendirian, sekitar 5 menit):</b>
 <ol style="padding-left:20px;margin:6px 0"><li>Kamu dapat <b>5 ronde</b>. Tiap ronde ada satu <b>Kartu Situasi</b> dan <b>3 Kartu Solusi</b>.</li>
 <li>Pilih Kartu Solusi yang <b>paling aman</b> menurutmu, lalu kunci jawaban.</li>
@@ -140,62 +608,87 @@ ${mas('sapa','Hai! Aku '+NAMES[G.ch]+'. Bingung itu wajar di hari pertama kuliah
 <li>Di akhir, kamu melihat hasilmu, menjawab 3 pertanyaan obrolan (boleh dilewati), dan menyalin kalimat sopan untuk bertanya.</li></ol>
 <p class="muted">Tidak ada jawaban yang bodoh. Tujuannya paham bahwa memendam bingung itu berisiko dan tahu cara bertanya yang aman.</p>
 <button class="btn" id="go">Mulai Main</button></div>${foot}`;
-$$('.chars button').forEach(b=>b.onclick=()=>{G.ch=b.dataset.c;home()});
-$('#go').onclick=start}
-function start(){const s=shuf(SIT.map((_,i)=>i)).slice(0,5);G.sits=s;const d=shuf(SOL.map((_,i)=>i));G.sols=[0,1,2,3,4].map(i=>d.slice(i*3,i*3+3));
-G.round=0;G.res=[];G.sel=null;G.done=false;G.pem=0;G.vals={};play()}
-function play(){const [txt,pl]=SIT[G.sits[G.round]],h=G.sols[G.round];
-const said=G.done?G.said:'Baca situasinya, lalu pilih langkah yang menurutmu <b>paling aman</b>.';
-const mx=Math.max(...h.map(i=>SOL[i][1]));
-const cards=h.map((i,k)=>{const [t,s]=SOL[i];
-if(!G.done)return `<button class="card" data-k="${k}" aria-pressed="${G.sel===k}"><span class="n">${k+1}</span><span>${esc(t)}</span></button>`;
-return `<button class="card rev s${s} ${s===mx?'best':''} ${G.sel===k?'mine':''}" disabled><span class="n">${s}</span><span><span class="tag">${LAB[s]}${G.sel===k?' · pilihanmu':''}</span>${esc(t)}</span></button>`}).join('');
-app.innerHTML=`${topbar()}<div class="panel">${mas(G.done?(G.ok?'senang':'tunggu'):(G.sel!==null?'pikir':'depan'),said)}
+      $$('.chars button').forEach(b => b.onclick = () => { G.ch = b.dataset.c; home() });
+      $('#go').onclick = start
+    }
+    function start() {
+      const s = shuf(SIT.map((_, i) => i)).slice(0, 5); G.sits = s; const d = shuf(SOL.map((_, i) => i)); G.sols = [0, 1, 2, 3, 4].map(i => d.slice(i * 3, i * 3 + 3));
+      G.round = 0; G.res = []; G.sel = null; G.done = false; G.pem = 0; G.vals = {}; play()
+    }
+    function play() {
+      const [txt, pl] = SIT[G.sits[G.round]], h = G.sols[G.round];
+      const said = G.done ? G.said : 'Baca situasinya, lalu pilih langkah yang menurutmu <b>paling aman</b>.';
+      const mx = Math.max(...h.map(i => SOL[i][1]));
+      const cards = h.map((i, k) => {
+        const [t, s] = SOL[i];
+        if (!G.done) return `<button class="card" data-k="${k}" aria-pressed="${G.sel === k}"><span class="n">${k + 1}</span><span>${esc(t)}</span></button>`;
+        return `<button class="card rev s${s} ${s === mx ? 'best' : ''} ${G.sel === k ? 'mine' : ''}" disabled><span class="n">${s}</span><span><span class="tag">${LAB[s]}${G.sel === k ? ' · pilihanmu' : ''}</span>${esc(t)}</span></button>`
+      }).join('');
+      app.innerHTML = `${topbar()}<div class="panel">${mas(G.done ? (G.ok ? 'senang' : 'tunggu') : (G.sel !== null ? 'pikir' : 'depan'), said)}
 <div class="sit"><small>KARTU SITUASI</small><p>${esc(txt)}</p><em>tempat: ${esc(pl)}</em></div>
 <div class="hand" role="group" aria-label="Kartu Solusi">${cards}</div>
-${G.done?`<div class="fb">${G.fb}</div><button class="btn" id="nx">${G.round<4?'Ronde berikutnya':'Lihat hasilku'}</button>`:`<button class="btn" id="lock" ${G.sel===null?'disabled':''}>Kunci jawaban</button>`}</div>${foot}`;
-$$('.card[data-k]').forEach(b=>b.onclick=()=>{G.sel=+b.dataset.k;play()});
-if(G.done)$('#nx').onclick=()=>{G.round++;G.sel=null;G.done=false;G.round<5?play():result()};
-else $('#lock').onclick=lock;}
-function lock(){const h=G.sols[G.round],s=SOL[h[G.sel]][1],mx=Math.max(...h.map(i=>SOL[i][1]));
-G.ok=s===mx;G.res[G.round]=G.ok;G.done=true;
-if(G.ok){G.said=s===3?'Tepat sekali! Bertanya itu langkah paling aman.':'Pilihanmu sudah yang tertinggi di tanganmu.';
-G.fb=s===3?'<b>Benar, +1 poin.</b> Kamu memilih langkah yang berujung bertanya ke orang yang tepat.':'<b>Benar, +1 poin.</b> Tidak ada kartu hijau di tanganmu. Tidak apa-apa: pilih skor tertinggi yang ada, lalu sebutkan siapa yang akan kamu tanya.'}
-else{G.said='Belum yang paling aman. Lihat kartu yang diberi label ya.';
-G.fb=(s===1?'<b>Belum.</b> Diam, menunda, atau pura-pura paham membuat bingung makin menumpuk. Coba ganti dengan bertanya.':'<b>Belum.</b> Cari sendiri itu bagus, tapi belum tentu tepat. Lanjutkan dengan bertanya ke orang yang tahu.')+' Di tanganmu ada kartu dengan skor lebih tinggi.'}
-play()}
-function result(){const bl=G.res.filter(x=>!x).length,ix=bl===0?0:bl<=2?1:bl===3?2:3,[n,a,l]=HASIL[ix];
-const rows=G.res.map((o,i)=>`<li><span class="p" style="background:${o?'#2e8b3a':'#d14a4a'}">${i+1}</span>Ronde ${i+1}: ${o?'Ya, paling aman dari 3 kartuku':'Belum'}</li>`).join('');
-app.innerHTML=`<div class="panel">${mas(ix<2?'senang':'depan',esc(a))}
+${G.done ? `<div class="fb">${G.fb}</div><button class="btn" id="nx">${G.round < 4 ? 'Ronde berikutnya' : 'Lihat hasilku'}</button>` : `<button class="btn" id="lock" ${G.sel === null ? 'disabled' : ''}>Kunci jawaban</button>`}</div>${foot}`;
+      $$('.card[data-k]').forEach(b => b.onclick = () => { G.sel = +b.dataset.k; play() });
+      if (G.done) $('#nx').onclick = () => { G.round++; G.sel = null; G.done = false; G.round < 5 ? play() : result() };
+      else $('#lock').onclick = lock;
+    }
+    function lock() {
+      const h = G.sols[G.round], s = SOL[h[G.sel]][1], mx = Math.max(...h.map(i => SOL[i][1]));
+      G.ok = s === mx; G.res[G.round] = G.ok; G.done = true;
+      if (G.ok) {
+        G.said = s === 3 ? 'Tepat sekali! Bertanya itu langkah paling aman.' : 'Pilihanmu sudah yang tertinggi di tanganmu.';
+        G.fb = s === 3 ? '<b>Benar, +1 poin.</b> Kamu memilih langkah yang berujung bertanya ke orang yang tepat.' : '<b>Benar, +1 poin.</b> Tidak ada kartu hijau di tanganmu. Tidak apa-apa: pilih skor tertinggi yang ada, lalu sebutkan siapa yang akan kamu tanya.'
+      }
+      else {
+        G.said = 'Belum yang paling aman. Lihat kartu yang diberi label ya.';
+        G.fb = (s === 1 ? '<b>Belum.</b> Diam, menunda, atau pura-pura paham membuat bingung makin menumpuk. Coba ganti dengan bertanya.' : '<b>Belum.</b> Cari sendiri itu bagus, tapi belum tentu tepat. Lanjutkan dengan bertanya ke orang yang tahu.') + ' Di tanganmu ada kartu dengan skor lebih tinggi.'
+      }
+      play()
+    }
+    function result() {
+      const bl = G.res.filter(x => !x).length, ix = bl === 0 ? 0 : bl <= 2 ? 1 : bl === 3 ? 2 : 3, [n, a, l] = HASIL[ix];
+      const rows = G.res.map((o, i) => `<li><span class="p" style="background:${o ? '#2e8b3a' : '#d14a4a'}">${i + 1}</span>Ronde ${i + 1}: ${o ? 'Ya, paling aman dari 3 kartuku' : 'Belum'}</li>`).join('');
+      app.innerHTML = `<div class="panel">${mas(ix < 2 ? 'senang' : 'depan', esc(a))}
 <div class="muted">HASILMU</div><div class="big">${n}</div><p>${esc(a)}<br><b>Langkah:</b> ${esc(l)}</p>
-<p><b>Poin: ${5-bl} dari 5</b> · Pilihan Belum: ${bl}</p><ol class="rl">${rows}</ol>
-<table class="tbl" aria-label="Tabel hasil"><tr>${HASIL.map((h,i)=>`<th class="${i===ix?'me':''}">${h[0]}</th>`).join('')}</tr><tr>${TABEL[0].map((t,i)=>`<td class="${i===ix?'me':''}">${t}</td>`).join('')}</tr></table>
+<p><b>Poin: ${5 - bl} dari 5</b> · Pilihan Belum: ${bl}</p><ol class="rl">${rows}</ol>
+<table class="tbl" aria-label="Tabel hasil"><tr>${HASIL.map((h, i) => `<th class="${i === ix ? 'me' : ''}">${h[0]}</th>`).join('')}</tr><tr>${TABEL[0].map((t, i) => `<td class="${i === ix ? 'me' : ''}">${t}</td>`).join('')}</tr></table>
 <p class="muted">Hasil adalah umpan balik belajar, bukan nilai. Kartu tiap pemain berbeda, jadi yang dinilai adalah pilihan terbaik dari kartu yang kamu pegang.</p>
 <button class="btn" id="c">Lanjut: obrolan bersama ${NAMES[G.ch]}</button><button class="btn s" id="r">Main lagi</button></div>${foot}`;
-$('#c').onclick=chat;$('#r').onclick=start}
-function chat(){
-app.innerHTML=`<div class="panel">${mas('pikir','Sebelum selesai, ayo ngobrol sebentar. Jawab seperlunya, atau pilih lewat. Tidak ada jawaban yang salah.')}
-${OBR.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q}</b><textarea rows="2" id="q${i}" placeholder="Tulis jawabanmu (hanya di layarmu, tidak dikirim)">${esc(G.vals['q'+i]||'')}</textarea><button class="lewat" data-i="${i}">Lewat</button></div>`).join('')}
+      $('#c').onclick = chat; $('#r').onclick = start
+    }
+    function chat() {
+      app.innerHTML = `<div class="panel">${mas('pikir', 'Sebelum selesai, ayo ngobrol sebentar. Jawab seperlunya, atau pilih lewat. Tidak ada jawaban yang salah.')}
+${OBR.map((q, i) => `<div style="margin:10px 0"><b>${i + 1}. ${q}</b><textarea rows="2" id="q${i}" placeholder="Tulis jawabanmu (hanya di layarmu, tidak dikirim)">${esc(G.vals['q' + i] || '')}</textarea><button class="lewat" data-i="${i}">Lewat</button></div>`).join('')}
 <p class="muted">Tulisanmu tidak disimpan dan tidak dikirim ke mana pun.</p>
 <button class="btn" id="k">Lanjut: Kartu Pertanyaan Pembuka</button></div>${foot}`;
-$$('.lewat').forEach(b=>b.onclick=()=>{$('#q'+b.dataset.i).value='';b.textContent='Dilewati';});
-$('#k').onclick=()=>{OBR.forEach((_,i)=>G.vals['q'+i]=$('#q'+i).value);pembuka()}}
-function pembuka(){const v=PEM[G.pem];
-const f=v.f.map((n,i)=>`<label class="muted" for="f${i}">Ganti: ${n}</label><input type="text" id="f${i}" placeholder="contoh: ${i==0&&G.pem==2?'Rina':(G.pem==2?v.ex:v.ex)}" value="${esc(G.vals['f'+G.pem+i]||'')}">`).join('');
-app.innerHTML=`<div class="panel">${mas('sapa','Ini bekalmu. Pilih satu versi, ganti bagian biru dengan kebingunganmu, lalu kirim satu pertanyaan sungguhan hari ini!')}
+      $$('.lewat').forEach(b => b.onclick = () => { $('#q' + b.dataset.i).value = ''; b.textContent = 'Dilewati'; });
+      $('#k').onclick = () => { OBR.forEach((_, i) => G.vals['q' + i] = $('#q' + i).value); pembuka() }
+    }
+    function pembuka() {
+      const v = PEM[G.pem];
+      const f = v.f.map((n, i) => `<label class="muted" for="f${i}">Ganti: ${n}</label><input type="text" id="f${i}" placeholder="contoh: ${i == 0 && G.pem == 2 ? 'Rina' : (G.pem == 2 ? v.ex : v.ex)}" value="${esc(G.vals['f' + G.pem + i] || '')}">`).join('');
+      app.innerHTML = `<div class="panel">${mas('sapa', 'Ini bekalmu. Pilih satu versi, ganti bagian biru dengan kebingunganmu, lalu kirim satu pertanyaan sungguhan hari ini!')}
 <h3 style="color:var(--sap)">Kartu Pertanyaan Pembuka</h3>
-<div class="tabs" role="group" aria-label="Pilih versi">${PEM.map((p,i)=>`<button data-p="${i}" aria-pressed="${G.pem===i}">${p.t}</button>`).join('')}</div>
+<div class="tabs" role="group" aria-label="Pilih versi">${PEM.map((p, i) => `<button data-p="${i}" aria-pressed="${G.pem === i}">${p.t}</button>`).join('')}</div>
 ${f}<div class="pre" id="pre" aria-live="polite"></div>
 <button class="btn" id="cp">Salin kalimat</button>
 <p style="text-align:center;margin:14px 0 0"><b>Jurus ${NAMES[G.ch]}:</b> Tanya dulu sebelum menumpuk.</p>
 <button class="btn s" id="r">Main lagi dari awal</button></div>${foot}`;
-const draw=()=>{let k=0;const h=v.p.map(s=>{return s;});
-let out='',txt='',fi=0;v.p.forEach((s,i)=>{if(s===''){return}
-const isPh=v.f.includes(s);if(isPh){const val=($('#f'+fi)||{}).value;G.vals['f'+G.pem+fi]=val||'';const sh=val||'['+s+']';out+=`<u>${esc(sh)}</u>`;txt+=sh;fi++}else{out+=esc(s);txt+=s}});
-$('#pre').innerHTML=out;G.txt=txt};
-$$('input[type=text]').forEach(i=>i.oninput=draw);draw();
-$$('.tabs button').forEach(b=>b.onclick=()=>{G.pem=+b.dataset.p;pembuka()});
-$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(G.txt);$('#cp').textContent='Tersalin! Kirim hari ini ya'}catch(e){const r=document.createRange();r.selectNodeContents($('#pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#cp').textContent='Teks terpilih, salin manual'}};
-$('#r').onclick=start}
-home();
-</script></body></html>
+      const draw = () => {
+        let k = 0; const h = v.p.map(s => { return s; });
+        let out = '', txt = '', fi = 0; v.p.forEach((s, i) => {
+          if (s === '') { return }
+          const isPh = v.f.includes(s); if (isPh) { const val = ($('#f' + fi) || {}).value; G.vals['f' + G.pem + fi] = val || ''; const sh = val || '[' + s + ']'; out += `<u>${esc(sh)}</u>`; txt += sh; fi++ } else { out += esc(s); txt += s }
+        });
+        $('#pre').innerHTML = out; G.txt = txt
+      };
+      $$('input[type=text]').forEach(i => i.oninput = draw); draw();
+      $$('.tabs button').forEach(b => b.onclick = () => { G.pem = +b.dataset.p; pembuka() });
+      $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(G.txt); $('#cp').textContent = 'Tersalin! Kirim hari ini ya' } catch (e) { const r = document.createRange(); r.selectNodeContents($('#pre')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#cp').textContent = 'Teks terpilih, salin manual' } };
+      $('#r').onclick = start
+    }
+    home();
+  </script>
+</body>
+
+</html>
