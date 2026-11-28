@@ -424,13 +424,12 @@
         <p>© 2026</p>
     </footer>
     <script>
-        /* >>> EDIT DI SINI: judul, deskripsi, dan tautan tiap game <<< */
         const GAMES = [
-            { title: "Campus Ready Cards", desc: "[Deskripsi singkat Episode 1]", file: "/ep1" },
-            { title: "Misi UKT: Lolos Tanpa Drama", desc: "[Deskripsi singkat Episode 2]", file: "/ep2" },
-            { title: "Campus Navigator", desc: "[Deskripsi singkat Episode 3]", file: "/ep3" },
-            { title: "TOA Board", desc: "[Deskripsi singkat Episode 4]", file: "/ep4" },
-            { title: "Teamwork Board Game", desc: "[Deskripsi singkat Episode 5]", file: "/ep5" }
+            { title: "Campus Ready Cards", desc: "Lagi bingung tapi malu nanya? Latihan berani bertanya lewat kartu situasi di kampus.", file: "/ep1" },
+            { title: "Misi UKT: Lolos Tanpa Drama", desc: "Bayar UKT lewat SATUPay tanpa panik. Kuasai 3 langkahnya, dari top up sampai status Lunas.", file: "/ep2" },
+            { title: "Campus Navigator", desc: "Bongkar kode ruangan, lalu tebak gedungnya di denah. Anti nyasar di kampus!", file: "/ep3" },
+            { title: "TOA Board", desc: "Lempar dadu, pilih setuju atau tidak, lalu sampaikan alasanmu. Latihan berani bersuara.", file: "/ep4" },
+            { title: "Teamwork Board Game", desc: "Tugas numpuk? Tentukan mana yang didahulukan dengan 3 saringan: deadline, penting, dan sulit.", file: "/ep5" }
         ];
         const cls = ["", "g", "s", "", "g"];
         document.getElementById('grid').innerHTML = GAMES.map((g, i) => `<a class="card ${cls[i % 5]}" href="${g.file}" aria-label="Mainkan Episode ${i + 1}: ${g.title}"><div class="num">${i + 1}</div><span class="ep">Episode ${i + 1}</span><h3>${g.title}</h3><p>${g.desc}</p><span class="go">Mainkan ▸</span></a>`).join('');
