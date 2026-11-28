@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Navigator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sap:#002D72;--blue:#1E88E5;--gold:#F9A825;--ivory:#FFF8E1;--ink:#0b1f44;--ok:#2e8b3a;--no:#d14a4a;
+--fh:'Fredoka','Trebuchet MS',sans-serif;--fb:'Nunito',system-ui,'Segoe UI',sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--fb);background:var(--sap);color:var(--ink);font-size:17px;line-height:1.5;min-height:100vh;
+background-image:radial-gradient(circle at 85% -5%,rgba(249,168,37,.35),transparent 40%),radial-gradient(circle at -10% 105%,rgba(30,136,229,.5),transparent 45%)}
+#app{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+h1,h2,h3{font-family:var(--fh);margin:0 0 .3em;line-height:1.15}
+.top{display:flex;align-items:center;justify-content:space-between;color:var(--ivory);font-family:var(--fh);font-size:.95rem;margin-bottom:10px;gap:8px}
+.dots{display:flex;gap:6px}.dots i{width:26px;height:8px;border-radius:9px;background:rgba(255,248,225,.25)}.dots i.on{background:var(--gold)}.dots i.ok{background:#66BB6A}.dots i.no{background:#E57373}
+.panel{background:var(--ivory);border-radius:22px;padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.25);margin-bottom:12px}
+.mas{display:flex;gap:10px;align-items:flex-end;margin:6px 0 12px}
+.mas img{height:110px;width:auto;flex:none;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-5px)}}
+.bub{position:relative;background:#fff;border:3px solid var(--blue);border-radius:18px;padding:10px 14px;font-weight:700;flex:1;font-size:.95rem}
+.bub:before{content:"";position:absolute;left:-12px;bottom:22px;border:9px solid transparent;border-right-color:var(--blue);border-left:0}
+.bub b{display:block;font-family:var(--fh);color:var(--blue);font-size:.8rem;letter-spacing:.5px}
+.btn{font-family:var(--fh);font-size:1.1rem;font-weight:700;border:0;border-radius:16px;padding:13px 20px;cursor:pointer;background:var(--gold);color:var(--sap);box-shadow:0 5px 0 #b97800;width:100%;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b97800}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.s{background:#fff;box-shadow:0 5px 0 #c9c2a8}
+.btn.sm{width:auto;font-size:.85rem;padding:6px 14px;margin:0;box-shadow:0 3px 0 #c9c2a8}
+.chars{display:flex;gap:8px;margin:10px 0}
+.chars button{flex:1;background:#fff;border:3px solid transparent;border-radius:16px;padding:6px 2px;cursor:pointer;font-family:var(--fh);color:var(--sap)}
+.chars button[aria-pressed=true]{border-color:var(--blue);background:#e3f2fd}.chars img{height:92px;display:block;margin:0 auto}
+.kc{background:var(--blue);color:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 5px 0 #0f5fb0;text-align:center}
+.kc small{font-family:var(--fh);letter-spacing:1px;font-size:.75rem;opacity:.9}
+.kc .code{font-family:var(--fh);font-size:2rem;line-height:1.15;margin:.1em 0}.kc .sub{font-size:.8rem;opacity:.9;font-weight:700}
+.mapw{overflow-x:auto;border-radius:14px;border:3px solid var(--sap);background:#f4f1e3;margin-top:10px;-webkit-overflow-scrolling:touch}
+.mapw svg{display:block;width:100%;height:auto}.mapw.zoom svg{width:200%}
+.b .sh{fill:#4a5568;stroke:transparent;stroke-width:12;stroke-linejoin:round;pointer-events:all;cursor:pointer;transition:fill .15s}
+.b text{fill:#fff;font-family:Georgia,'Times New Roman',serif;font-weight:700;text-anchor:middle;pointer-events:none}
+.b.sel .sh{fill:var(--gold)}.b.sel text{fill:var(--sap)}.b.ok .sh{fill:var(--ok)}.b.no .sh{fill:var(--no)}
+.b:focus-visible .sh{stroke:var(--gold);stroke-width:3}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:end}.row label{flex:1;min-width:120px;font-weight:800;font-size:.85rem}
+select{display:block;width:100%;font:inherit;font-weight:700;color:#0b1f44;-webkit-text-fill-color:#0b1f44;background:#fff;border:3px solid #cfc8ac;border-radius:12px;padding:8px 10px;margin-top:3px}select:focus{outline:none;border-color:var(--blue)}
+.st{font-weight:800;font-size:.9rem;margin-top:8px}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:700;background:#fff;border-left:6px solid var(--blue);font-size:.93rem}
+.chk{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;margin:8px 0;font-weight:700;font-size:.92rem;align-items:center}
+.chk .m{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8rem}.chk .y{background:var(--ok)}.chk .n{background:var(--no)}
+.big{font-family:var(--fh);font-size:2.1rem;color:var(--sap)}
+.tbl{width:100%;border-collapse:collapse;font-size:.78rem;margin:8px 0}.tbl td,.tbl th{border:2px solid #e3dcc0;padding:5px 3px;text-align:center}.tbl .me{background:var(--gold);font-weight:800}
+.sc td,.sc th{font-size:.82rem}
+.cek{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;border-left:6px solid var(--no);font-size:.9rem;font-weight:700}.cek b{display:block}.cek span{font-weight:400}
+textarea{width:100%;font:inherit;color:#0b1f44;-webkit-text-fill-color:#0b1f44;caret-color:#0b1f44;border:3px solid #cfc8ac;border-radius:12px;padding:8px 10px;background:#fff;margin:4px 0;resize:vertical}textarea::placeholder{color:#6b7794;-webkit-text-fill-color:#6b7794;opacity:1}textarea:focus{outline:none;border-color:var(--blue)}
+.lewat{background:none;border:0;color:var(--blue);cursor:pointer;text-decoration:underline;font:inherit;font-weight:800;padding:0}
+.muted{font-size:.82rem;opacity:.75;font-weight:700}
+details{background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:.88rem;font-weight:700}details ul{margin:6px 0 0;padding-left:18px;font-weight:400}
+.tc{background:var(--sap);color:var(--ivory);border-radius:20px;padding:16px;border:4px solid var(--gold);text-align:center}.tc h3{color:var(--gold)}
+.tc button.ch{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--ivory);color:var(--ink);border:4px solid transparent;border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;font:inherit;font-weight:800}
+.tc button.ch[aria-pressed=true]{border-color:var(--gold);background:#fff3cd}.tc .l{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--fh);font-size:1.2rem}
+.foot{color:rgba(255,248,225,.7);font-size:.75rem;text-align:center;margin-top:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{max-width:640px;margin:0 auto;padding:12px 16px 0}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--gold);color:var(--sap);font-family:var(--fh);font-size:.95rem;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #b97800}
+.back:active{transform:translateY(2px);box-shadow:0 2px 0 #b97800}
+.back:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mas img{animation:none}.b .sh{transition:none}}
+</style></head><body><div class="nav"><a class="back" href="/">← Beranda</a></div><main id="app"></main>
+<script>
+const M={};
+['o','k','b'].forEach(c=>['depan','sapa','tunggu','pikir','senang']
+  .forEach(p=>M[c+'_'+p]='/assets/mascot/'+c+'_'+p+'.webp'));
+const NAMES={o:'Raka',k:'Sasa',b:'Dina'};
+const NM={1:"Gedung KH. Saifuddin Zuhri",2:"Gedung Perpustakaan",3:"Gedung Satu Auditorium",4:"Gedung KH. Arief Mustaqiem",5:"Gedung D (Stasiun)",6:"Gedung B (Leter L)",7:"Gedung Satu Klinik",8:"Gedung Start Up",9:"Gedung Rektorat",10:"Gedung Laboratorium Terpadu",11:"Gedung Prajnaparamita",12:"Gedung Musala",13:"Gedung Perpustakaan Lama",14:"Gedung Masjid UIN SATU",15:"Gedung Ma'had Putri",16:"Gedung Pascasarjana",17:"Gedung Ma'had Putra"};
+const NN={SZ:[1,"Gedung K.H. Saifuddin Zuhri"],AM:[4,"Gedung K.H. Arief Mustaqiem"],D:[5,"Gedung Stasiun"],B:[6,"Gedung Letter L (Blok B)"],C:[6,"Gedung Letter L (Blok C)"],PP:[11,"Gedung Prajnaparamitha"],A:[13,"Gedung Perpustakaan Lama"],PS:[16,"Gedung Pascasarjana"]};
+const RUANG="SZ.2.01 SZ.2.02 SZ.2.03 SZ.2.04 SZ.2.05 SZ.2.06 SZ.2.07 SZ.2.08 SZ.2.09 SZ.2.10 SZ.2.11 SZ.2.12 SZ.2.13 SZ.2.14 SZ.2.15 SZ.3.01 SZ.3.02 SZ.3.03 SZ.3.04 SZ.3.05 SZ.3.06 SZ.3.07 SZ.3.08 SZ.3.09 SZ.3.10 SZ.3.11 SZ.3.12 SZ.3.13 SZ.3.14 SZ.3.15 SZ.4.01 SZ.4.02 SZ.4.03 SZ.4.04 SZ.4.05 SZ.4.06 SZ.4.07 SZ.4.08 SZ.4.09 SZ.4.10 SZ.4.11 SZ.4.12 SZ.5.01 SZ.5.02 SZ.5.03 SZ.5.04 SZ.5.05 SZ.5.06 SZ.5.07 SZ.5.08 SZ.5.09 SZ.5.10 SZ.5.11 SZ.5.12 SZ.5.13 AM.2.01 AM.2.02 AM.2.03 AM.2.04 AM.2.05 AM.2.06 AM.2.07 AM.2.08 AM.2.09 AM.2.10 AM.2.11 AM.2.12 AM.2.13 AM.2.14 AM.3.01 AM.3.02 AM.3.03 AM.3.04 AM.3.05 AM.3.06 AM.3.07 AM.3.08 AM.3.09 AM.3.10 AM.3.11 AM.3.12 AM.3.13 AM.3.14 AM.4.01 AM.4.02 AM.4.03 AM.4.04 AM.4.05 AM.4.06 AM.4.07 AM.4.08 AM.4.09 AM.4.10 AM.4.11 AM.4.12 AM.5.01 AM.5.02 AM.5.03 AM.5.04 AM.5.05 AM.5.06 D.1.01 D.1.02 D.1.03 D.1.04 D.1.05 D.2.01 D.2.02 D.2.03 D.2.04 B.1.01 B.1.02 B.1.03 B.1.04 B.1.05 B.2.01 B.2.02 B.2.03 B.2.04 B.2.05 B.2.06 B.2.07 C.1.01 C.1.02 C.1.03 C.1.04 C.1.05 C.1.06 C.2.01 C.2.02 C.2.03 C.2.04 C.2.05 C.2.06 PP.1.01 PP.1.02 PP.1.03 PP.1.04 PP.1.05 PP.1.06 PP.1.07 PP.1.08 PP.1.09 PP.1.10 PP.1.11 PP.1.12 PP.1.13 PP.3.01 PP.3.02 PP.3.03 PP.3.04 PP.3.05 PP.3.06 PP.3.07 A.1.01 A.1.02 A.1.03 A.1.04 PS.2.01 PS.2.02 PS.2.03 PS.2.04 PS.2.05 PS.2.06 PS.2.07 PS.2.08 PS.2.09 PS.3.01 PS.3.02 PS.3.03 PS.3.04 PS.3.05 PS.3.06 PS.3.07 PS.3.08 PS.3.09 PS.3.10 PS.3.11 PS.3.12 PS.4.01 PS.4.02 PS.4.03 PS.4.04 PS.4.05 PS.4.06 PS.4.07 PS.4.08 PS.4.09 PS.4.10 PS.4.11 PS.4.12 PS.4.13 PS.4.14";
+const CARDS=RUANG.split(" ").map(s=>{const[k,f,r]=s.split(".");return[k,+f,+r,NN[k][0],NN[k][1]]});
+const KD={1:"SZ",4:"AM",5:"D",6:"B dan C",11:"PP",13:"A",16:"PS"};
+const BLD=[[1,'<rect x="831" y="262" width="34" height="51" transform="rotate(-4 848 288)"/>',848,288,15],[2,'<rect x="-20" y="-15" width="40" height="30" transform="translate(835 217) rotate(35)"/>',835,217,15],
+[3,'<rect x="718" y="224" width="61" height="31"/>',748,240,15],[4,'<rect x="694" y="291" width="95" height="26"/>',742,304,15],[5,'<rect x="607" y="171" width="119" height="28"/>',666,185,15],[6,'<rect x="585" y="222" width="95" height="90"/>',632,267,17],
+[7,'<rect x="644" y="375" width="44" height="19"/>',666,386,13],[8,'<rect x="543" y="339" width="43" height="34"/>',565,356,14],[9,'<rect x="485" y="304" width="58" height="21"/>',514,315,13],[10,'<rect x="492" y="238" width="22" height="28"/>',503,252,11],
+[11,'<rect x="461" y="227" width="28" height="20"/>',475,237,11],[12,'<polygon points="437,266 454,283 437,300 420,283"/>',437,283,11],[13,'<rect x="398" y="201" width="27" height="17"/>',411,210,11],[13,'<rect x="398" y="248" width="26" height="15"/>',411,256,11],
+[14,'<rect x="316" y="181" width="40" height="27"/>',336,195,13],[15,'<rect x="277" y="187" width="35" height="14"/>',294,195,10],[16,'<rect x="-11" y="-7" width="22" height="14" transform="translate(205 190) rotate(30)"/>',205,190,9],[17,'<rect x="243" y="140" width="14" height="32"/>',250,156,10]];
+const OB=["Gedung mana yang tadi paling membuatmu bingung?","Apa yang membantumu menebak: patokan di denah atau bertanya ke teman?","Kalau tersesat di kampus, apa langkah pertamamu?"];
+const HASIL=[["Navigator Andal","Kamu sudah bisa membongkar kode dan menemukan gedungnya. Coba ajari temanmu."],["Hampir Tiba","Tinggal sedikit lagi. Lihat kartu yang gedungnya meleset, lalu cek lembar kunci."],["Mulai Tahu Arah","Dasarnya sudah ada. Ulangi urutan baca kode: gedung, lantai, ruang."],["Masih Mencari Jalan","Wajar, kampus baru memang membingungkan. Main satu ronde lagi sambil melihat lembar kunci."]];
+const THS=["0 salah","1 salah","2-3 salah","4-5 salah"];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const G={ch:'o',zoom:false};const app=$('#app');
+const code=c=>`${c[0]} ${c[1]}.${String(c[2]).padStart(2,'0')}`;
+const mas=(pose,t)=>`<div class="mas"><img src="${M[G.ch+'_'+pose]}" alt="Maskot ${NAMES[G.ch]}"><div class="bub" aria-live="polite"><b>${NAMES[G.ch].toUpperCase()}</b>${t}</div></div>`;
+const foot='<div class="foot">Campus Navigator · Ep 3 · Kelompok 7 (BKI), UIN SATU Tulungagung<br>Hasil adalah umpan balik belajar, bukan nilai. Jarak pada denah tidak sesuai skala.</div>';
+function mapSVG(){const R='fill="none" stroke="#a3a3a3" stroke-width="22"';
+return `<svg viewBox="190 88 730 365" role="group" aria-label="Denah kampus tampak atas, gedung bernomor 1 sampai 17"><rect x="190" y="88" width="730" height="365" fill="#f4f1e3"/>
+<polygon points="190,112 920,150 920,174 190,136" fill="#a3a3a3"/><polygon points="190,362 920,404 920,428 190,386" fill="#a3a3a3"/><rect x="377" y="88" width="21" height="365" fill="#a3a3a3"/>
+<path d="M398 243 C440 243 450 210 500 208 L575 208 L575 325 C575 338 585 345 600 346" ${R} stroke-linecap="round"/><path d="M616 330 L616 404" ${R}/><path d="M575 335 L720 338" ${R}/><path d="M683 215 L683 268 C683 285 700 282 800 282 C812 282 812 250 806 228" ${R} stroke-linecap="round"/><path d="M205 213 L398 221" ${R}/><path d="M236 178 L236 213" ${R}/>
+<rect x="517" y="231" width="32" height="67" fill="#b9b9b9"/><rect x="688" y="224" width="20" height="33" fill="#b9b9b9"/>
+<g fill="#e53935"><rect x="354" y="229" width="7" height="7"/><rect x="394" y="240" width="7" height="7"/><rect x="624" y="379" width="7" height="7"/></g>
+<g fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="9" text-anchor="middle"><text x="615" y="147" transform="rotate(3 615 147)">Jl. M.T. Haryono Gg. II</text><text x="310" y="383" transform="rotate(3.3 310 383)">Jalan raya (rute 3)</text><text x="388" y="335" transform="rotate(-90 388 335)">Jl. Raya Plosokandang</text></g>
+<rect x="568" y="400" width="94" height="15" rx="7" fill="#333"/><text x="615" y="411" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="8" text-anchor="middle">GERBANG UTAMA</text>
+<rect x="214" y="276" width="138" height="98" rx="10" fill="#fff" stroke="#cfc8ac" stroke-width="2"/><rect x="240" y="282" width="86" height="14" rx="7" fill="#002D72"/><text x="283" y="292" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="8" text-anchor="middle">TAMPAK ATAS</text>
+<polygon points="283,311 288,331 283,351 278,331" fill="#333"/><polygon points="263,331 283,326 303,331 283,336" fill="#777"/><g font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#333" text-anchor="middle"><text x="283" y="309">U</text><text x="283" y="363">S</text><text x="252" y="334">B</text><text x="314" y="334">T</text></g>
+${BLD.map(b=>`<g class="b" data-n="${b[0]}" tabindex="0" role="button" aria-label="Gedung nomor ${b[0]}"><g class="sh">${b[1]}</g><text x="${b[2]}" y="${b[3]+b[4]*.35}" font-size="${b[4]}">${b[0]}</text></g>`).join('')}</svg>`}
+function home(){G.ver=0;
+app.innerHTML=`<div class="panel"><div class="muted">RABU · EDUKATIF</div><h1 style="font-size:2rem;color:var(--sap)">Campus Navigator</h1>
+${mas('sapa','Hai! Aku '+NAMES[G.ch]+'. Yuk kenalan dengan denah kampus. Bongkar kode ruangan, lalu temukan gedungnya!')}
+<b>Pilih temanmu:</b><div class="chars" role="group" aria-label="Pilih karakter">${['o','k','b'].map(c=>`<button data-c="${c}" aria-pressed="${G.ch===c}"><img src="${M[c+'_depan']}" alt="${NAMES[c]}">${NAMES[c]}</button>`).join('')}</div>
+<b>Cara main (sendirian, sekitar 5-8 menit, tanpa timer):</b>
+<ol style="padding-left:20px;margin:6px 0"><li>Kamu mendapat <b>5 Kartu Misi</b> acak, masing-masing dari <b>gedung yang berbeda</b>. Isi kartu berupa kode ruangan, misalnya <b>SZ 2.10</b>.</li>
+<li><b>Bongkar kode</b> dengan urutan: gedung, lantai, ruang. SZ 2.10 = Gedung SZ, Lantai 2, Ruang 10.</li>
+<li><b>Ketuk</b> gedung di denah yang menurutmu benar. Nama gedung tidak ditulis di denah, hanya nomor.</li>
+<li><b>Tebak</b> lantai dan ruangnya lewat pilihan angka, lalu kunci jawaban.</li>
+<li>Skor tiap kartu: gedung benar <b>2 poin</b>, lantai <b>1 poin</b>, ruang <b>1 poin</b> (maks. 4).</li></ol>
+<p class="muted">Tidak apa-apa salah, namanya juga baru kenal kampus.</p>
+<button class="btn" id="go">Mulai Navigasi</button></div>${foot}`;
+$$('.chars button').forEach(b=>b.onclick=()=>{G.ch=b.dataset.c;home()});$('#go').onclick=start}
+function start(){Object.assign(G,{order:shuf([...new Set(CARDS.map(c=>c[3]))]).slice(0,5).map(n=>{const ix=[];CARDS.forEach((c,i)=>{if(c[3]===n)ix.push(i)});return ix[Math.random()*ix.length|0]}),r:0,log:[],fb:false,sel:null,fl:'',rm:''});play()}
+function paint(){$$('.b').forEach(g=>{const n=+g.dataset.n,c=CARDS[G.order[G.r]];g.classList.remove('sel','ok','no');
+if(G.fb){if(n===c[3])g.classList.add('ok');else if(n===G.sel)g.classList.add('no')}else if(n===G.sel)g.classList.add('sel')})}
+function upd(){const s=$('#st');if(s)s.textContent=G.sel?'Gedung dipilih: nomor '+G.sel:'Belum memilih gedung. Ketuk gedung di denah.';const l=$('#lock');if(l)l.disabled=!(G.sel&&G.fl&&G.rm)}
+function play(){const c=CARDS[G.order[G.r]],L=G.log;
+const dots=[0,1,2,3,4].map(i=>`<i class="${L[i]?(L[i].g?'ok':'no'):i===G.r?'on':''}"></i>`).join('');
+const pts=L.reduce((a,x)=>a+x.p,0);
+let h=`<div class="top"><span>Kartu ${G.r+1}/5</span><span class="dots" aria-hidden="true">${dots}</span><span>Poin ${pts}</span></div><div class="panel">`;
+if(!G.fb){h+=`${mas(G.sel?'pikir':'depan','Bongkar kodenya: <b>gedung, lantai, ruang</b>. Lalu ketuk gedungnya di denah!')}`}
+else{const x=L[G.r];h+=mas(x.g?'senang':'tunggu',x.g?(x.p===4?'Sempurna! Gedung, lantai, dan ruang tepat.':'Gedungnya tepat! Lihat lantai dan ruangnya ya.'):'Gedungnya belum tepat. Lihat gedung yang benar di denah.')}
+h+=`<div class="kc"><small>KARTU MISI</small><div class="code">${esc(code(c))}</div><div class="sub">gedung | lantai . ruang</div></div>
+<div class="st" id="st" aria-live="polite"></div>
+<div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn sm" id="zm">${G.zoom?'Perkecil denah':'Perbesar denah'}</button></div>
+<div class="mapw ${G.zoom?'zoom':''}">${mapSVG()}</div>`;
+if(!G.fb){const o=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
+h+=`<div class="row"><label>Lantai<select id="fl"><option value="">Pilih</option>${o(5,i=>`<option value="${i}" ${G.fl==i?'selected':''}>${i}</option>`).join('')}</select></label>
+<label>Ruang<select id="rm"><option value="">Pilih</option>${o(15,i=>`<option value="${i}" ${G.rm==i?'selected':''}>${String(i).padStart(2,'0')}</option>`).join('')}</select></label></div>
+<button class="btn" id="lock" disabled>Kunci jawaban</button>`}
+else{const x=L[G.r],y=(ok,t)=>`<span class="m ${ok?'y':'n'}">${ok?'✓':'✗'}</span><span>${t}</span>`;
+h+=`<div class="fb"><b>Jawaban tepat:</b> ${esc(c[4])} (no. ${c[3]} di denah), Lantai ${c[1]}, Ruang ${String(c[2]).padStart(2,'0')}.
+<div class="chk">${y(x.g,'Gedung: pilihanmu no. '+x.sel)}<b>${x.g?2:0}</b>${y(x.f,'Lantai: pilihanmu '+x.fl)}<b>${x.f?1:0}</b>${y(x.r,'Ruang: pilihanmu '+String(x.rm).padStart(2,'0'))}<b>${x.r?1:0}</b></div>
+<b>Poin kartu ini: ${x.p} dari 4</b></div><button class="btn" id="nx">${G.r<4?'Kartu berikutnya':'Lihat hasilku'}</button>`}
+app.innerHTML=h+'</div>'+foot;paint();upd();
+$('#zm').onclick=()=>{G.zoom=!G.zoom;$('.mapw').classList.toggle('zoom',G.zoom);$('#zm').textContent=G.zoom?'Perkecil denah':'Perbesar denah'};
+if(!G.fb){$$('.b').forEach(g=>{const f=()=>{G.sel=+g.dataset.n;paint();upd();const b=$('.bub');if(b)b.innerHTML='<b>'+NAMES[G.ch].toUpperCase()+'</b>Kamu memilih gedung nomor '+G.sel+'. Sekarang tebak lantai dan ruangnya!'};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+$('#fl').onchange=e=>{G.fl=e.target.value;upd()};$('#rm').onchange=e=>{G.rm=e.target.value;upd()};$('#lock').onclick=lock}
+else $('#nx').onclick=()=>{G.r++;G.fb=false;G.sel=null;G.fl='';G.rm='';G.r<5?play():result()}}
+function lock(){const c=CARDS[G.order[G.r]],g=G.sel===c[3],f=+G.fl===c[1],r=+G.rm===c[2];
+G.log.push({k:G.order[G.r],g,f,r,p:(g?2:0)+(f?1:0)+(r?1:0),sel:G.sel,fl:G.fl,rm:G.rm});G.fb=true;play();scrollTo({top:0,behavior:'smooth'})}
+function result(){const L=G.log,s=L.filter(x=>!x.g).length,ix=s===0?0:s===1?1:s<=3?2:3,pts=L.reduce((a,x)=>a+x.p,0);
+const mk=v=>v?'✓':'✗';
+const rows=L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(code(CARDS[x.k]))}</td><td>${mk(x.g)}</td><td>${mk(x.f)}</td><td>${mk(x.r)}</td><td><b>${x.p}</b></td></tr>`).join('');
+const bad=(key,txt,ttl)=>{const w=L.filter(x=>!x[key]);return w.length?`<div class="cek"><b>${ttl}</b><span>${txt}</span><br><span class="muted">Kartu: ${w.map(x=>esc(code(CARDS[x.k]))).join(', ')}</span></div>`:''};
+const cek=bad('g','Hafalkan satu patokan tiap gedung. Contoh: Gerbang Utama dekat Gedung Satu Klinik (no. 7); Masjid (no. 14) dekat Perpustakaan Lama (no. 13). Lalu tanya teman atau kakak tingkat.','Gedung salah')+bad('f','Lantai adalah angka pertama setelah nama gedung. Contoh: AM 2.05, angka 2 berarti lantai 2.','Lantai salah')+bad('r','Ruang adalah angka setelah titik. Contoh: AM 2.05, angka 05 berarti ruang 05. Jangan tertukar dengan lantai.','Ruang salah');
+app.innerHTML=`<div class="panel">${mas(ix<2?'senang':'depan',esc(HASIL[ix][1]))}<div class="muted">HASILMU</div><div class="big">${HASIL[ix][0]}</div><p>${esc(HASIL[ix][1])}</p>
+<p><b>Total poin: ${pts} dari 20</b> · Gedung salah: ${s} dari 5 kartu</p>
+<table class="tbl sc" aria-label="Lembar skor"><tr><th>Kartu</th><th>Kode</th><th>Gedung 2</th><th>Lantai 1</th><th>Ruang 1</th><th>Poin</th></tr>${rows}</table>
+<table class="tbl" aria-label="Tabel hasil"><tr>${HASIL.map((h,i)=>`<th class="${i===ix?'me':''}">${h[0]}</th>`).join('')}</tr><tr>${THS.map((t,i)=>`<td class="${i===ix?'me':''}">${t}</td>`).join('')}</tr></table>
+<p class="muted">Hasil dihitung dari gedung yang benar, karena itu kemampuan inti permainan ini. Hasil adalah umpan balik belajar, bukan nilai.</p>
+<details><summary>Lembar kunci: nomor gedung pada denah</summary><ul>${Object.keys(NM).map(n=>`<li>${n}. ${esc(NM[n])}${KD[n]?` (kode ${KD[n]})`:''}${n==13?' (ada dua kotak bernomor 13)':''}</li>`).join('')}</ul></details></div>
+<div class="panel"><h3 style="color:var(--sap)">${cek?'Kalau ada yang meleset, cek ini':'Tidak ada yang meleset!'}</h3>${cek||'<p>Keren! Gedung, lantai, dan ruang semuanya tepat.</p>'}
+<button class="btn" id="rf">Lanjut: refleksi bersama ${NAMES[G.ch]}</button><button class="btn s" id="r">Main lagi</button></div>${foot}`;
+$('#rf').onclick=refl;$('#r').onclick=home}
+function refl(){app.innerHTML=`<div class="panel">${mas('pikir','Yuk renungkan sebentar. Maksimal satu menit per pertanyaan, atau pilih lewat.')}
+${OB.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q}</b><textarea rows="2" id="q${i}" placeholder="Tulis jawabanmu (hanya di layarmu, tidak dikirim)"></textarea><button class="lewat" data-i="${i}">Lewat</button></div>`).join('')}
+<p style="font-weight:700">${NAMES[G.ch]}: Tidak ada jawaban yang salah. Jawaban yang jujur justru membantu kita tahu bagian mana yang perlu dilatih.</p>
+<p class="muted">Tulisanmu tidak disimpan dan tidak dikirim ke mana pun.</p><button class="btn" id="k">Lanjut: Kartu Tantangan</button></div>${foot}`;
+$$('.lewat').forEach(b=>b.onclick=()=>{$('#q'+b.dataset.i).value='';b.textContent='Dilewati'});$('#k').onclick=()=>{G.tc=null;tantangan()}}
+const TC=["Datangi satu gedung yang tadi belum kamu kenal.","Tanya satu kakak tingkat arah ke gedung itu."];
+function tantangan(){app.innerHTML=`<div class="panel">${mas('sapa','Ini tantangan bawa pulang. Pilih satu, lalu lakukan hari ini!')}
+<div class="tc"><h3>KARTU TANTANGAN</h3><div class="muted" style="color:var(--ivory)">bawa pulang</div><p style="font-weight:800">Hari ini, pilih satu:</p>
+${TC.map((t,i)=>`<button class="ch" data-i="${i}" aria-pressed="${G.tc===i}"><span class="l">${'AB'[i]}</span><span>${t}</span></button>`).join('')}
+<p style="font-weight:700">${NAMES[G.ch]}: “Bingung arah itu biasa. Bongkar kodenya, lalu tanya teman!”</p><p style="font-weight:800;color:var(--gold)">Simpan kartunya, lakukan hari ini!</p></div>
+<button class="btn" id="dl">Unduh kartu (gambar PNG)</button><div id="dlm" class="muted" style="margin-top:8px;text-align:center"></div><button class="btn s" id="r">Main lagi dari awal</button></div>${foot}`;
+$$('.ch').forEach(b=>b.onclick=()=>{G.tc=+b.dataset.i;tantangan()});$('#dl').onclick=dl;$('#r').onclick=home}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function wrap(x,t,mx){const w=t.split(' ');let l='',o=[];w.forEach(k=>{const z=l?l+' '+k:k;if(x.measureText(z).width>mx&&l){o.push(l);l=k}else l=z});o.push(l);return o}
+async function mk(){try{await document.fonts.ready}catch(e){}
+const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');
+x.fillStyle='#002D72';x.fillRect(0,0,900,1200);x.strokeStyle='#F9A825';x.lineWidth=10;rr(x,20,20,860,1160,40);x.stroke();
+x.textAlign='center';x.fillStyle='#F9A825';x.font='700 58px Fredoka,Trebuchet MS,sans-serif';x.fillText('KARTU TANTANGAN',450,115);
+x.fillStyle='#FFF8E1';x.font='700 30px Nunito,system-ui,sans-serif';x.fillText('bawa pulang · Hari ini, pilih satu:',450,165);
+TC.forEach((t,i)=>{const y=200+i*215;x.fillStyle='#FFF8E1';rr(x,60,y,780,190,28);x.fill();if(G.tc===i){x.strokeStyle='#F9A825';x.lineWidth=10;rr(x,60,y,780,190,28);x.stroke()}
+x.fillStyle='#1E88E5';x.beginPath();x.arc(135,y+95,44,0,7);x.fill();x.fillStyle='#fff';x.font='700 52px Fredoka,sans-serif';x.fillText('AB'[i],135,y+113);
+x.textAlign='left';x.fillStyle='#002D72';x.font='800 33px Nunito,system-ui,sans-serif';wrap(x,t,600).forEach((l,j)=>x.fillText(l,205,y+88+j*42));x.textAlign='center'});
+x.fillStyle='#FFF8E1';x.font='700 30px Nunito,system-ui,sans-serif';wrap(x,''+NAMES[G.ch]+': “Bingung arah itu biasa. Bongkar kodenya, lalu tanya teman!”',740).forEach((l,j)=>x.fillText(l,450,680+j*40));
+x.fillStyle='#F9A825';x.font='800 34px Nunito,system-ui,sans-serif';x.fillText('Simpan kartunya, lakukan hari ini!',450,790);
+await new Promise(ok=>{const im=new Image();im.onload=async()=>{if(im.decode)try{await im.decode()}catch(e){}if(im.naturalHeight){const h=300,w=im.naturalWidth/im.naturalHeight*h;x.drawImage(im,450-w/2,820,w,h)}ok()};im.onerror=ok;im.src=M[G.ch+'_senang']});
+x.fillStyle='rgba(255,248,225,.7)';x.font='700 20px Nunito,system-ui,sans-serif';x.fillText('Campus Navigator · Kelompok 7 (BKI), UIN SATU Tulungagung',450,1160);
+return new Promise(r=>c.toBlob(r,'image/png'))}
+async function dl(){const m=$('#dlm');m.textContent='Menyiapkan gambar...';const blob=await mk();
+if(!blob){m.textContent='Gagal menyiapkan gambar.';return}
+if(G._u)URL.revokeObjectURL(G._u);
+const u=G._u=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=u;a.download='Kartu_Tantangan_Campus_Navigator.png';document.body.appendChild(a);a.click();a.remove();
+m.innerHTML=`Unduhan otomatis dimulai. Jika file tidak tersimpan, tahan lama atau klik kanan gambar ini, lalu simpan:<br><img src="${u}" alt="Kartu Tantangan" style="max-width:100%;border-radius:12px;margin-top:8px">`}
+home();
+</script></body></html>
